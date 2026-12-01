@@ -15,6 +15,23 @@ const tiles = [
   { tag: 'Guide', title: 'FC debugging', text: 'No OSD, receiver not detected, inverted sticks, flips on arm. Fixes that actually work.', go: 'Open guide', to: '/debugging' },
   { tag: 'Help',  title: 'Support', text: 'Questions about the board or your build.', go: 'Get help', href: 'https://support.shirofpv.com' },
 ]
+
+const suppliers = [
+  {
+    tag: 'PCB Fabrication & Assembly',
+    title: 'JLCPCB',
+    text: 'My go-to fab for every PCB revision — from 4-layer prototypes to finished flight controller boards.',
+    go: 'jlcpcb.com',
+    href: 'https://jlcpcb.com',
+  },
+  {
+    tag: 'Component Supplier',
+    title: 'LCSC',
+    text: 'My main parts supplier on every project — MCUs, gyros, power stages, and passives, all from one place.',
+    go: 'lcsc.com',
+    href: 'https://lcsc.com',
+  },
+]
 </script>
 
 <template>
@@ -70,6 +87,25 @@ const tiles = [
       </ul>
     </section>
 
+    <section class="block">
+      <h2 class="block-title">Fabrication &amp; parts</h2>
+      <p class="block-note">
+        Every board is fabricated with JLCPCB and sourced from LCSC. Not sponsored &mdash; just my go-to for every project.
+      </p>
+      <div class="tiles">
+        <a
+          v-for="s in suppliers" :key="s.title"
+          :href="s.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tile"
+        >
+          <div><small>{{ s.tag }}</small><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div>
+          <span class="go">{{ s.go }} &#8599;</span>
+        </a>
+      </div>
+    </section>
+
     <section class="block split">
       <h2 class="block-title">So far</h2>
       <ol class="timeline">
@@ -105,6 +141,7 @@ const tiles = [
 
 .block { padding: 56px 0; border-top: 1px solid var(--border-subtle); }
 .block-title { font-size: 0.88rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0; margin-bottom: 24px; }
+.block-note { font-size: 0.95rem; line-height: 1.65; color: var(--text-secondary); max-width: 60ch; margin: -12px 0 22px; }
 
 .feature { display: grid; border: 1px solid var(--border-subtle); border-radius: 12px; overflow: hidden; transition: background 0.2s; }
 @media (min-width: 720px) { .feature { grid-template-columns: 1fr 1fr; } }
