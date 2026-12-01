@@ -214,6 +214,10 @@ async function handleSubmit() {
               <button :disabled="isSubmitting" type="submit" class="btn-primary w-full text-sm font-semibold disabled:opacity-70 disabled:cursor-not-allowed">
                 {{ isSubmitting ? 'Sending...' : 'Send Message' }}
               </button>
+
+              <p class="text-xs text-gray-500 leading-relaxed">
+                Your name and email are only used to reply to your message and are never stored or shared. Protected by Cloudflare Turnstile.
+              </p>
             </form>
           </Transition>
         </div>

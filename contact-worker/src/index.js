@@ -7,7 +7,6 @@ const ALLOWED_ORIGINS = [
   'https://shirofpv.com',
   'https://www.shirofpv.com',
   'https://shirofpv.dev',
-  'http://localhost:5173',
 ]
 
 const LIMITS = { name: 100, email: 200, message: 5000, maxBodyBytes: 16384, maxTokenLen: 2048 }
