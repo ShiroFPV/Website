@@ -52,7 +52,7 @@ const suppliers = [
     </section>
 
     <section class="block">
-      <h2 class="block-title">Work</h2>
+      <h2 class="block-title">FPV Hardware &amp; Firmware</h2>
 
       <RouterLink to="/flight-controller" class="feature">
         <div class="feature-model">
