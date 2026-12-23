@@ -140,8 +140,6 @@ onBeforeUnmount(() => observer?.disconnect())
   .g-body { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
   .guide.is-open .g-body { display: block; }
 }
-  border-bottom: 1px solid var(--border-subtle);
-}
 @media (min-width: 1080px) {
   .toc { top: 28px; border-bottom: 0; padding: 0; }
 }
