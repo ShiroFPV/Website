@@ -36,6 +36,11 @@ const issues = [
 
 const num = (i) => String(i + 1).padStart(2, '0')
 const active = ref(issues[0].slug)
+const openSlug = ref(issues[0].slug)
+const toggleIssue = (slug) => {
+  openSlug.value = openSlug.value === slug ? '' : slug
+  active.value = slug
+}
 let observer
 
 onMounted(async () => {
@@ -84,22 +89,24 @@ onBeforeUnmount(() => observer?.disconnect())
           </ol>
         </nav>
 
-        <!-- all the guides, stacked -->
+        <!-- all the guides, accordion on mobile / stacked on desktop -->
         <div class="guides">
-          <section v-for="(iss, i) in issues" :key="iss.slug" :id="iss.slug" class="guide">
-            <header class="g-head">
+          <section v-for="(iss, i) in issues" :key="iss.slug" :id="iss.slug" class="guide" :class="{ 'is-open': openSlug === iss.slug }">
+            <header class="g-head" @click="toggleIssue(iss.slug)">
               <div class="g-meta">
                 <span class="idx">{{ num(i) }}</span>
                 <span class="rule g-rule"></span>
                 <span class="label">{{ iss.tag }}</span>
+                <span class="g-chev" aria-hidden="true">{{ openSlug === iss.slug ? '−' : '+' }}</span>
               </div>
               <h2 class="display g-title">{{ iss.title }}</h2>
               <p class="g-desc">{{ iss.desc }}</p>
             </header>
 
-            <component :is="iss.component" />
-
-            <a href="#top" class="g-top">↑ back to top</a>
+            <div class="g-body">
+              <component :is="iss.component" />
+              <a href="#top" class="g-top">↑ back to top</a>
+            </div>
           </section>
         </div>
       </div>
@@ -115,9 +122,24 @@ onBeforeUnmount(() => observer?.disconnect())
 
 /* ── shortcuts ── */
 .toc {
-  position: sticky; top: 68px; z-index: 20;
-  background: var(--bg-base);
-  padding: 10px 0;
+  display: none;
+}
+@media (min-width: 1080px) {
+  .toc {
+    display: block;
+    position: sticky; top: 84px; z-index: 20;
+    background: var(--bg-base);
+    padding: 10px 0;
+  }
+}
+.g-chev { margin-left: auto; font-family: var(--font-mono); font-size: 1.1rem; color: var(--text-muted); }
+@media (min-width: 1080px) { .g-chev { display: none; } }
+@media (max-width: 1079px) {
+  .guide { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .g-head { cursor: pointer; }
+  .g-body { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+  .guide.is-open .g-body { display: block; }
+}
   border-bottom: 1px solid var(--border-subtle);
 }
 @media (min-width: 1080px) {
