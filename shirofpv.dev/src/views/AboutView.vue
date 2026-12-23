@@ -36,8 +36,7 @@ const timeline = [
         <h1 class="display id-name">Shiro<span class="grad-text">FPV</span></h1>
 
         <div class="id-line">
-          <span class="handle">@shirofpv &middot; aka Lea</span>
-          <span class="chip">she/her</span>
+          <span class="handle">@shirofpv</span>
         </div>
 
         <p class="id-role">

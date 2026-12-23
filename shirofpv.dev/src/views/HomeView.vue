@@ -37,7 +37,7 @@ const suppliers = [
 <template>
   <div class="home">
     <section class="intro">
-      <p class="eyebrow">Shiro &middot; Lea &middot; she/her</p>
+      <p class="eyebrow">ShiroFPV</p>
       <h1 class="title">FPV pilot and open-source hardware designer.</h1>
       <p class="lead">
         I got into FPV drones and never looked back. What started as a hobby turned into a fixation on the
